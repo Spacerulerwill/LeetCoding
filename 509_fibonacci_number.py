@@ -6,12 +6,12 @@ class Solution:
             return 1
         a = 0
         b = 1
-        for _ in range(n-2):
+        for _ in range(n - 2):
             next = a + b
             a = b
             b = next
         return a + b
-            
+
 
 if __name__ == "__main__":
     solution = Solution()

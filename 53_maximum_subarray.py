@@ -12,8 +12,9 @@ class Solution:
 
         return maxSubarraySum
 
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.maxSubArray([-2,1,-3,4,-1,2,1,-5,4]) == 6
-    assert solution.maxSubArray([5,4,-1,7,8]) == 23
+    assert solution.maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+    assert solution.maxSubArray([5, 4, -1, 7, 8]) == 23
     assert solution.maxSubArray([1]) == 1

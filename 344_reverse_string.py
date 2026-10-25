@@ -10,6 +10,7 @@ class Solution:
             low += 1
             high -= 1
 
+
 def check(input: str):
     solution = Solution()
     s = list(input)

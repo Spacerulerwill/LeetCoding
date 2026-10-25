@@ -1,5 +1,7 @@
 class Solution:
-    def countDaysTogether(self, arriveAlice: str, leaveAlice: str, arriveBob: str, leaveBob: str) -> int:
+    def countDaysTogether(
+        self, arriveAlice: str, leaveAlice: str, arriveBob: str, leaveBob: str
+    ) -> int:
         days_in_month_map = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
         days_through_year_at_month = []
         running_total = 0
@@ -8,6 +10,7 @@ class Solution:
             running_total += num
 
         print(days_through_year_at_month)
+
         def parse_date_strings(date_string: str) -> int:
             split = date_string.split("-")
             month = int(split[0])
@@ -46,6 +49,7 @@ class Solution:
                 return leaveAlice - arriveBob + 1
             # if she leaves after bob leaves, they are together for the duration of bob
             return leaveBob - arriveBob + 1
+
 
 if __name__ == "__main__":
     solution = Solution()

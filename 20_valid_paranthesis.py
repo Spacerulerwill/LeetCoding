@@ -1,10 +1,6 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        mapping = {
-            "(": ")",
-            "[": "]",
-            "{": "}"
-        }
+        mapping = {"(": ")", "[": "]", "{": "}"}
         stack = []
         for char in s:
             if char in mapping:
@@ -17,6 +13,7 @@ class Solution:
                 else:
                     return False
         return len(stack) == 0
+
 
 if __name__ == "__main__":
     solution = Solution()

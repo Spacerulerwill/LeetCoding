@@ -1,5 +1,6 @@
 from collections import Counter
 
+
 class Solution:
     def sumCounts(self, nums: list[int]) -> int:
         total = 0
@@ -12,7 +13,8 @@ class Solution:
                 total += distinct * distinct
         return total
 
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.sumCounts([1,2,1]) == 15
-    assert solution.sumCounts([1,1]) == 15
+    assert solution.sumCounts([1, 2, 1]) == 15
+    assert solution.sumCounts([1, 1]) == 15

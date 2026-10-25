@@ -9,8 +9,9 @@ class Solution:
                 target_count += 1
         return [smaller_count + i for i in range(target_count)]
 
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.targetIndices([1,2,5,2,3], 2) == [1,2]
-    assert solution.targetIndices([1,2,5,2,3], 3) == [3]
-    assert solution.targetIndices([1,2,5,2,3], 5) == [4]
+    assert solution.targetIndices([1, 2, 5, 2, 3], 2) == [1, 2]
+    assert solution.targetIndices([1, 2, 5, 2, 3], 3) == [3]
+    assert solution.targetIndices([1, 2, 5, 2, 3], 5) == [4]

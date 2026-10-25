@@ -9,7 +9,8 @@ class Solution:
             low += 1
             high -= 1
         return True
-    
+
+
 if __name__ == "__main__":
     solution = Solution()
     assert solution.isPalindrome("A man, a plan, a canal: Panama")

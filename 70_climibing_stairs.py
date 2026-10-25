@@ -8,26 +8,26 @@ class Solution:
             return 1
         a = 0
         b = 1
-        for _ in range(n-2):
+        for _ in range(n - 2):
             next = a + b
             a = b
             b = next
         return a + b
-    
+
     def dpClimbStairs(self, n: int) -> int:
-            if n < 2:
-                 return 1
-            
-            dp = [0 for _ in range(n+1)]
-            dp[-1] = 1
-            dp[-2] = 1
-            for i in range(n-2, -1, -1):
-                 dp[i] = dp[i+1] + dp[i+2]
-            return dp[0]
-    
-    
+        if n < 2:
+            return 1
+
+        dp = [0 for _ in range(n + 1)]
+        dp[-1] = 1
+        dp[-2] = 1
+        for i in range(n - 2, -1, -1):
+            dp[i] = dp[i + 1] + dp[i + 2]
+        return dp[0]
+
     def recursiveClimbStairs(self, n: int) -> int:
         result = 0
+
         def inner(step: int):
             if step == n:
                 nonlocal result
@@ -40,6 +40,7 @@ class Solution:
 
         inner(0)
         return result
+
 
 if __name__ == "__main__":
     solution = Solution()

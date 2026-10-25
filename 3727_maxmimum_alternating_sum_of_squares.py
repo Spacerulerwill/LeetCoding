@@ -6,7 +6,8 @@ class Solution:
         first_half = sum(nums[i] * nums[i] for i in range(0, half))
         return second_half - first_half
 
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.maxAlternatingSum([1,-1,2,-2,3,-3]) == 16
-    assert solution.maxAlternatingSum([1,2,3]) == 12
+    assert solution.maxAlternatingSum([1, -1, 2, -2, 3, -3]) == 16
+    assert solution.maxAlternatingSum([1, 2, 3]) == 12

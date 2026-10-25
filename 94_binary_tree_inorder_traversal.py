@@ -5,6 +5,7 @@ class TreeNode:
         self.left = left
         self.right = right
 
+
 class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
         if root is None:
@@ -16,8 +17,8 @@ class Solution:
             left = []
 
         if root.right is not None:
-            right = self.inorderTraversal(root.right) 
+            right = self.inorderTraversal(root.right)
         else:
-            right = [] 
+            right = []
 
         return left + [root.val] + right

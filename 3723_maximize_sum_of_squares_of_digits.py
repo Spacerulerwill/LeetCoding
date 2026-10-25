@@ -16,15 +16,13 @@ class Solution:
                 result += str(remainder)
             result += "0" * (num - nines - 1)
             return result
-    
+
 
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.maxSumOfSquares(1, 10) == ""  
-    assert solution.maxSumOfSquares(2, 3) == "30" 
+    assert solution.maxSumOfSquares(1, 10) == ""
+    assert solution.maxSumOfSquares(2, 3) == "30"
     assert solution.maxSumOfSquares(2, 17) == "98"
     assert solution.maxSumOfSquares(1, 9) == "9"
     assert solution.maxSumOfSquares(2, 9) == "90"
     assert solution.maxSumOfSquares(3, 10) == "910"
-
-  

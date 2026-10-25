@@ -13,6 +13,7 @@ class Solution:
                 break
         return "".join(longest_common_prefix)
 
+
 if __name__ == "__main__":
     solution = Solution()
-    print(solution.longestCommonPrefix(["flower","flow","flight"]))
+    print(solution.longestCommonPrefix(["flower", "flow", "flight"]))
