@@ -7,6 +7,7 @@ class Solution:
         else:
             return s2 // s1
 
+
 if __name__ == "__main__":
     solution = Solution()
     assert solution.calculateScore(14, 6) == 6
