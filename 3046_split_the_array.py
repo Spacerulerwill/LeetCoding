@@ -1,3 +1,5 @@
+from typing import List
+
 class Solution:
     def isPossibleToSplit(self, nums: List[int]) -> bool:
         set1 = set()
