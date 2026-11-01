@@ -27,3 +27,4 @@ class Solution:
             traverse(node.right, depth+1)
         traverse(root)
         return _min
+    
