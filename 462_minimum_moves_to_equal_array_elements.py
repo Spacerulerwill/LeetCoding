@@ -9,7 +9,8 @@ class Solution:
             median = nums[half]
         return sum(abs(num - median) for num in nums)
 
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.minMoves2([1,2,3]) == 2
-    assert solution.minMoves2([1,10,2,9]) == 16
+    assert solution.minMoves2([1, 2, 3]) == 2
+    assert solution.minMoves2([1, 10, 2, 9]) == 16

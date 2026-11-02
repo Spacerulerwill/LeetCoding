@@ -1,5 +1,6 @@
 from typing import Optional
 
+
 # Definition for a binary tree node.
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
@@ -7,11 +8,13 @@ class TreeNode:
         self.left = left
         self.right = right
 
+
 class Solution:
     def minDepth(self, root: TreeNode | None) -> int:
         if root is None:
             return 0
         _min = float("inf")
+
         def traverse(node: Optional[TreeNode], depth: int = 1):
             if node is None:
                 return
@@ -23,8 +26,8 @@ class Solution:
             if node.left is None and node.right is None:
                 _min = min(_min, depth)
                 return
-            traverse(node.left, depth+1)
-            traverse(node.right, depth+1)
+            traverse(node.left, depth + 1)
+            traverse(node.right, depth + 1)
+
         traverse(root)
         return _min
-    

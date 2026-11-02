@@ -2,16 +2,19 @@
 
 from typing import Optional
 
+
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
-        
+
+
 class Solution:
     def getMinimumDifference(self, root: Optional[TreeNode]) -> int:
-        _min = float('inf')
+        _min = float("inf")
         last = None
+
         def traverse(node: Optional[TreeNode]):
             if node is None:
                 return
@@ -21,5 +24,6 @@ class Solution:
                 _min = min(_min, abs(node.val - last))
             last = node.val
             traverse(node.right)
+
         traverse(root)
         return _min
