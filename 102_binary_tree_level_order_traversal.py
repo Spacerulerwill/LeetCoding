@@ -21,5 +21,6 @@ class Solution:
                     continue
                 row.append(current.val)
                 q.extend([current.left, current.right])
-            result.append(row)
+            if len(result) > 0:
+                result.append(row)
         return result
