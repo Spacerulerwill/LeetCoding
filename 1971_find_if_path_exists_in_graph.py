@@ -1,7 +1,10 @@
 from collections import defaultdict
 
+
 class Solution:
-    def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
+    def validPath(
+        self, n: int, edges: list[list[int]], source: int, destination: int
+    ) -> bool:
         if source == destination:
             return True
 
@@ -10,7 +13,7 @@ class Solution:
             edge_map[src].add(dest)
             edge_map[dest].add(src)
 
-        # no source or destination 
+        # no source or destination
         if source not in edge_map or destination not in edge_map:
             return False
 
@@ -26,4 +29,3 @@ class Solution:
                 if connection not in visited:
                     stack.append(connection)
         return False
-            
