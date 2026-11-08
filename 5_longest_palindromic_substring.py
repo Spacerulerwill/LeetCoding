@@ -12,7 +12,7 @@ class Solution:
                 p_len = high - low + 1
                 if p_len > max_len:
                     max_len = p_len
-                    _max = s[low:high+1]
+                    _max = s[low : high + 1]
                 low -= 1
                 high += 1
 
@@ -20,9 +20,10 @@ class Solution:
             # odd case
             check(i, i)
             # even length
-            if i < n - 1 and s[i+1] == char:
-                check(i, i+1)
+            if i < n - 1 and s[i + 1] == char:
+                check(i, i + 1)
         return _max
+
 
 if __name__ == "__main__":
     solution = Solution()

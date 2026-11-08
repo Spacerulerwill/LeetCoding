@@ -12,6 +12,7 @@ class Solution:
                     closed += 1
         return open + closed
 
+
 if __name__ == "__main__":
     solution = Solution()
     assert solution.minAddToMakeValid("())") == 1

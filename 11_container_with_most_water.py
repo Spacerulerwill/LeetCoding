@@ -16,7 +16,8 @@ class Solution:
                 low += 1
         return _max
 
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.maxArea([1,8,6,2,5,4,8,3,7]) == 49
-    assert solution.maxArea([1,1]) == 1
+    assert solution.maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+    assert solution.maxArea([1, 1]) == 1
