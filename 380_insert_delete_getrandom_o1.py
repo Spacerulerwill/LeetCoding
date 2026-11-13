@@ -1,5 +1,6 @@
 import random
 
+
 class RandomizedSet:
     def __init__(self):
         self.index_map = {}
@@ -35,7 +36,10 @@ class RandomizedSet:
         top_val_index = len(self.values) - 1
         our_val_index = self.index_map[val]
         # swap
-        self.values[-1], self.values[our_val_index] = self.values[our_val_index], self.values[-1]
+        self.values[-1], self.values[our_val_index] = (
+            self.values[our_val_index],
+            self.values[-1],
+        )
         # pop
         self.values.pop()
         # swap indices
@@ -43,8 +47,7 @@ class RandomizedSet:
         del self.index_map[val]
         return True
 
-
     def getRandom(self) -> int:
         n = len(self.values)
-        i = random.randint(0, n-1)
+        i = random.randint(0, n - 1)
         return self.values[i]
