@@ -20,10 +20,8 @@ class Solution:
 
         result = -1
         for i in range(l, r + 1):
-            print(f"For {i}")
-            for idx, num in enumerate(islice(nums, len(nums) - i)):
+            for idx, num in enumerate(islice(nums, len(nums) - i + 1)):
                 _sum = get_sum_of_range(idx, idx + i - 1)
-                print(_sum)
                 if _sum > 0 and (result == -1 or _sum < result):
                     result = _sum
         return result
@@ -31,4 +29,6 @@ class Solution:
 
 if __name__ == "__main__":
     solution = Solution()
-    print(solution.minimumSumSubarray([3, -2, 1, 4], 2, 3))
+    assert solution.minimumSumSubarray([3, -2, 1, 4], 2, 3) == 1
+    assert solution.minimumSumSubarray([-2, 2, -3, 1], 2, 3) == -1
+    assert solution.minimumSumSubarray([1, 2, 3, 4], 2, 4) == 3
