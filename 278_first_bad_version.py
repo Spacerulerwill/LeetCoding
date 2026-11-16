@@ -2,6 +2,10 @@
 # def isBadVersion(version: int) -> bool:
 
 
+def isBadVersion(mid: int) -> bool:
+    return False
+
+
 class Solution:
     def firstBadVersion(self, n: int) -> int:
         low = 1
