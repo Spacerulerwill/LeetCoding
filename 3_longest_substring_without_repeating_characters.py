@@ -1,23 +1,14 @@
-from collections import Counter
-
-
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         _max = 0
         i = 0
         j = 0
-        seen = Counter()
+        last_seen = {}
         while j < len(s):
             new_char = s[j]
-            if new_char in seen:
-                # increment i, until we no longer have any instances of this character, removing characters along the way
-                while seen[new_char] > 0:
-                    seen[s[i]] -= 1
-                    if seen[s[i]] == 0:
-                        del seen[s[i]]
-                    i += 1
-                del seen[new_char]
-            seen[new_char] += 1
+            if new_char in last_seen and last_seen[new_char] >= i:
+                i = last_seen[new_char] + 1
+            last_seen[new_char] = j
             j += 1
             _max = max(_max, j - i)
         return _max
