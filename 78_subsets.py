@@ -1,6 +1,7 @@
 class Solution:
     def subsets(self, nums: list[int]) -> list[list[int]]:
         result = []
+        nums.sort()
 
         def backtrack(i: int, current: list[int]):
             if i == len(nums):
