@@ -1,7 +1,7 @@
 # A subarray is nice if the bitwise AND of all of it's pairs is zero
 # This means that for a subarray to be nice, each number must have a different set of 1 bits - no 1 bits can be shared between them
 # We can keep track of the number of 1 bits set as we expand the window rightwards
-# Once we find a number that has a 1 bit set that we already have, the only choice is to restart the window from there
+# Once we find a number that has a 1 bit set that we already have, we remove the bits of the left number from the bitset and move the left pointer
 
 # The constraints restrict each number frm 1 to 10^9, so a 64 bit integer would be needed if I was using a language such as C
 
