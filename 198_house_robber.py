@@ -15,7 +15,7 @@ class Solution:
 
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.rob([1,2,3,1]) == 4
-    assert solution.rob([2,7,9,3,1]) == 12
+    assert solution.rob([1, 2, 3, 1]) == 4
+    assert solution.rob([2, 7, 9, 3, 1]) == 12
     assert solution.rob([0]) == 0
-    assert solution.rob([1,3,1,3,100]) == 103
+    assert solution.rob([1, 3, 1, 3, 100]) == 103
