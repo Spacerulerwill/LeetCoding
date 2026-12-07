@@ -37,6 +37,7 @@ class Solution:
             # right bucket placement
             if not is_hamster_at(i + 1):
                 buckets += 1
+                # skip the bucket itself and the potential hamster after which would be fed by the same bucket
                 i += 3
                 continue
 
