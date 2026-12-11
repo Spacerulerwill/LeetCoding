@@ -1,5 +1,6 @@
 class Solution:
     def coinChange(self, coins: list[int], amount: int) -> int:
+        #using infinirty for impossible amounts
         dp = [[0 for _ in range(amount + 1)] for _ in range(len(coins))]
         # just in case
         coins.sort()
@@ -9,7 +10,7 @@ class Solution:
             if r % smallest_coin == 0:
                 dp[0][r] = r // smallest_coin
             else:
-                dp[0][r] = -1
+                dp[0][r] = float("inf")
 
         for row in range(1, len(coins)):
             for col in range(1, amount + 1):
@@ -21,26 +22,23 @@ class Solution:
                     dp[row][col] = amount // coin
                     continue
 
-                # if the coin denomination is bigger than our amount, use the same amount as the one without this coin
+                # if the coin denomination is bigger than our amount, we can't use any of this coin. 1 single coin is too big.
+                # no choice but use the coin combination above us (the one exlcuding this coin)
                 if amount < coin:
                     dp[row][col] = dp[row - 1][col]
                     continue
 
-                values = []
-                for coin_idx in range(row, -1, -1):
-                    coin = coins[coin_idx]
-                    subtracted = amount - coin
-                    if subtracted >= 0:
-                        if dp[row][subtracted] != -1:
-                            values.append(dp[row][subtracted])
+                # if we use the coin, we add 1 plus the minimum required to get our total - this coin using all the coins up to now
+                use_coin = 1 + dp[row][col - coin]
+                # skipping means we use the minimum to get our total but not using this new extra coin
+                skip_coin = dp[row - 1][col]
+                # minimum of them both
+                dp[row][col] = min(use_coin, skip_coin)
 
-                if len(values) == 0:
-                    dp[row][col] = -1
-                else:
-                    dp[row][col] = min(values) + 1
-
-        return dp[-1][-1]
-
+        if dp[-1][-1] == float("inf"):
+            return -1
+        else:
+            return dp[-1][-1]
 
 if __name__ == "__main__":
     solution = Solution()
