@@ -1,16 +1,16 @@
 class Solution:
     def coinChange(self, coins: list[int], amount: int) -> int:
-        #using infinirty for impossible amounts
+        # using infinirty for impossible amounts
         dp = [[0 for _ in range(amount + 1)] for _ in range(len(coins))]
         # just in case
         coins.sort()
         smallest_coin = coins[0]
         # set the top row
-        for r in range(amount + 1):
-            if r % smallest_coin == 0:
-                dp[0][r] = r // smallest_coin
+        for c in range(amount + 1):
+            if c % smallest_coin == 0:
+                dp[0][c] = c // smallest_coin
             else:
-                dp[0][r] = float("inf")
+                dp[0][c] = float("inf")
 
         for row in range(1, len(coins)):
             for col in range(1, amount + 1):
@@ -40,8 +40,9 @@ class Solution:
         else:
             return dp[-1][-1]
 
+
 if __name__ == "__main__":
     solution = Solution()
-    print(solution.coinChange([1, 2, 5], 11))
-    print(solution.coinChange([1, 2], 3))
-    print(solution.coinChange([186, 419, 83, 408], 6249))
+    assert solution.coinChange([1, 2, 5], 11) == 3
+    assert solution.coinChange([1, 2], 3) == 2
+    assert solution.coinChange([186, 419, 83, 408], 6249) == 20
