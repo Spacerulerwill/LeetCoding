@@ -25,6 +25,12 @@ class Solution:
         return result
 
 
+def check_solution(input: list[int], expected_output: list[list[int]]) -> None:
+    solution = Solution()
+    assert sorted(solution.subsetsWithDup(input)) == sorted(expected_output)
+
+
 if __name__ == "__main__":
     solution = Solution()
-    assert solution.subsetsWithDup([1, 2, 2, 3])
+    check_solution([1, 2, 2], [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]])
+    check_solution([0], [[], [0]])
