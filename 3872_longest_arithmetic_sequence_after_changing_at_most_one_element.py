@@ -87,8 +87,10 @@ class Solution:
 
 if __name__ == "__main__":
     solution = Solution()
+    assert solution.longestArithmetic([-82, -43, 12]) == 3
     assert solution.longestArithmetic([9, 7, 5, 10, 1]) == 5
     assert solution.longestArithmetic([1, 2, 6, 7]) == 3
+    assert solution.longestArithmetic([1, 4, 6]) == 3
     assert solution.longestArithmetic([79734, 13414, 52866, 11223, 46264, 42963]) == 4
     assert (
         solution.longestArithmetic(
