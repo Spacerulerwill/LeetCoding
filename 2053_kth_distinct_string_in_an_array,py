@@ -1,0 +1,18 @@
+from collections import Counter
+
+class Solution:
+    def kthDistinct(self, arr: list[str], k: int) -> str:
+        counter = Counter(arr)
+        i = 0
+        for num in arr:
+            if counter[num] == 1:
+                i += 1
+            if i == k:
+                return num
+        return ""
+
+if __name__ == "__main__":
+    solution = Solution()
+    assert solution.kthDistinct(["d","b","c","b","c","a"], 2) == "a"
+    assert solution.kthDistinct(["aaa","aa","a"], 1) == "aaa"
+    assert solution.kthDistinct(["a","b","a"], 3) == ""
