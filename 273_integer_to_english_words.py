@@ -83,7 +83,10 @@ if __name__ == "__main__":
     solution = Solution()
     assert solution.numberToWords(123) == "One Hundred Twenty Three"
     assert solution.numberToWords(12345) == "Twelve Thousand Three Hundred Forty Five"
-    assert solution.numberToWords(1234567) == "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"
+    assert (
+        solution.numberToWords(1234567)
+        == "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"
+    )
     assert solution.numberToWords(101) == "One Hundred One"
     assert solution.numberToWords(1000) == "One Thousand"
     assert solution.numberToWords(0) == "Zero"
